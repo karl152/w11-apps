@@ -41,7 +41,14 @@ class WloadFrame(base):
         Width, Height = self.panel.GetClientSize()
         while True:
             if len(self.loads) > Width:
-                self.loads.pop(0)
+                if self.args.jumpscroll:
+                    for i in range(self.args.jumpscroll):
+                        if len(self.loads) > 0:
+                            self.loads.pop(0)
+                        else:
+                            break
+                else:
+                    self.loads.pop(0)
             else:
                 break
         ThingsToDraw = []
@@ -82,6 +89,7 @@ class WloadFrame(base):
         parser.add_argument("-scale", type=int, help="number of scale lines")
         parser.add_argument("-label", type=str, help="annotation text")
         parser.add_argument("-nolabel", action="store_true", help="removes the label from above the chart")
+        parser.add_argument("-jumpscroll", type=int, help="number of pixels to scroll on overflow")
         parser.add_argument("-flat", action="store_true", help="flattens the surface of the graph")
         return parser.parse_args()
 
