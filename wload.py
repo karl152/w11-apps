@@ -53,10 +53,10 @@ class WloadFrame(base):
                 break
         ThingsToDraw = []
         for index, flt in enumerate(self.loads):
-            ThingsToDraw.append((index, int(Height-flt*Height)))
+            ThingsToDraw.append((index, int(Height-flt*Height/(int(max(self.loads))+1))))
             if not self.args.flat:
                 ThingsToDraw.append((index, Height))
-        for point in ((len(self.loads)-1, Height), (0, Height), (0, int(self.loads[0]*Height))):
+        for point in ((len(self.loads)-1, Height), (0, Height), (0, int(self.loads[0]*Height/(int(max(self.loads))+1)))):
             ThingsToDraw.append(point)
         dc = wx.PaintDC(self.panel)
         if self.args.background:
@@ -65,10 +65,17 @@ class WloadFrame(base):
                 dc.Clear()
             except:
                 print(f'Warning: Color name "{self.args.background}" is not defined')
-        if self.args.scale:
+        if self.args.scale or int(max(self.loads)) > 0:
             dc.SetPen(wx.Pen(self.ScaleColor))
-            for i in range(self.args.scale):
-                dc.DrawLine(0, int((Height/self.args.scale)*(i+1)), Width, int((Height/self.args.scale)*(i+1)))
+            if self.args.scale:
+                if (int(max(self.loads)))+1 > self.args.scale:
+                    Scale = (int(max(self.loads)))+1
+                else:
+                    Scale = self.args.scale
+            else:
+                Scale = (int(max(self.loads)))+1
+            for i in range(Scale):
+                dc.DrawLine(0, int((Height/Scale)*(i+1)), Width, int((Height/Scale)*(i+1)))
         gc = wx.GraphicsContext.Create(dc)
         if not self.args.nolabel:
             gc.SetFont(gc.CreateFont(wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT), self.TextColor))
