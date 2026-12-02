@@ -16,6 +16,8 @@ class WmessageDialog(wx.Dialog):
         self.panel = wx.Panel(self)
         self.Text = wx.TextCtrl(self.panel, style=wx.TE_MULTILINE)
         self.Text.SetFont(self.font)
+        if self.args.title:
+            self.SetTitle(self.args.title)
         if not self.args.buttons:
             self.sizer = wx.GridBagSizer(2, 1)
             self.sizer.AddGrowableCol(0)
@@ -83,6 +85,7 @@ class WmessageDialog(wx.Dialog):
     def parseArgs(self):
         parser = argparse.ArgumentParser(prog="wmessage")
         parser.add_argument("message", type=str)
+        parser.add_argument("-title", type=str, help="the window title")
         parser.add_argument("-file", type=str, help='file to read message from, "-" for stdin')
         parser.add_argument("-buttons", type=str, help="comma-separated list of label:exitcode")
         parser.add_argument("-default", type=str, help="button to activate if Return is pressed")
